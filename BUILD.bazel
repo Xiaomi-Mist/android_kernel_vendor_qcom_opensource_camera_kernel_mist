@@ -1,0 +1,10 @@
+load("//build/kernel/kleaf:kernel.bzl", "kernel_module")
+
+kernel_module(
+    name = "mist_camera",
+    srcs = glob(["**"], exclude = ["BUILD.bazel"]),
+    outs = ["camera.ko"],
+    kernel_build = "//msm-kernel:mist_perf",
+    deps = [],
+    visibility = ["//visibility:public"],
+)
